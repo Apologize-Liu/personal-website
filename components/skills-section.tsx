@@ -105,12 +105,11 @@ export function SkillsSection() {
                 >
                   <div className="text-center">
                     <div
-                      className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 border-3 border-black"
+                      className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center mx-auto border-3 border-black"
                       style={{ backgroundColor: skill.color }}
                     >
                       <skill.icon className="w-8 h-8 md:w-10 md:h-10 text-white" />
                     </div>
-                    <p className="text-[12px] text-[#717171]">⚠️ 待替换为定制插画</p>
                   </div>
                 </div>
 

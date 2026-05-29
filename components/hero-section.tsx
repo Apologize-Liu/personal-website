@@ -142,7 +142,7 @@ export function HeroSection() {
             </div>
 
             <img
-              src="/images/图1.png"
+              src="/images/图11.png"
               alt="Apologizer - AI 从业者"
               className="w-full h-full object-cover"
               loading="eager"

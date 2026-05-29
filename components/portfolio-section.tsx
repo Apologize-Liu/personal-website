@@ -1,8 +1,10 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowRight, Bot, MessageSquare, Code2, ExternalLink, Github } from "lucide-react"
+import { ArrowRight, Bot, MessageSquare, ExternalLink, Github } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { PersonaStudioDrawer } from "@/components/persona-studio-drawer"
 
 const projects = [
   {
@@ -15,30 +17,19 @@ const projects = [
     icon: Bot,
     bgColor: "#6366F1",
     stats: "Dify 应用 · Prompt Engineering 实践",
+    image: "/images/persona-studio.png",
     links: { demo: "#", github: "#" },
   },
   {
     id: "prompt-hub",
-    title: "PromptHub",
-    titleZh: "Prompt 效果评测平台",
+    title: "FUPAN HOUSE",
+    titleZh: "复盘小屋",
     description:
-      "开源的 Prompt A/B 测试工具，支持同时对比多个 LLM 的回复质量。内置评分系统、成本分析和版本管理。解决了团队中「这个 Prompt 到底好不好」的争议。",
-    tags: ["AI 产品", "SaaS"],
+      "一个陪你慢慢看清关系的 AI APP。不评判、不催促、不给答案——情绪进来,洞察由你自己说出。专注关系复盘:伴侣冲突、朋友关系、家庭矛盾。",
+    tags: ["AI 产品", "心理陪伴"],
     icon: MessageSquare,
     bgColor: "#2F81F7",
-    stats: "月活 3k+ · 支持 8 个模型",
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "mcp-toolkit",
-    title: "MCP Toolkit",
-    titleZh: "MCP 协议开发工具包",
-    description:
-      "为 Model Context Protocol 提供的开发工具集，包含调试器、测试框架和示例模板。帮助开发者快速构建与 LLM 兼容的工具和服务。",
-    tags: ["工具", "CLI"],
-    icon: Code2,
-    bgColor: "#FF6B7A",
-    stats: "500+ 下载 · 社区贡献 20+",
+    stats: "内测中",
     links: { demo: "#", github: "#" },
   },
 ]
@@ -54,8 +45,11 @@ const itemVariants = {
 }
 
 export function PortfolioSection() {
+  const [personaDrawerOpen, setPersonaDrawerOpen] = useState(false)
+
   return (
     <section id="portfolio" className="container mx-auto px-4 py-16 md:py-24 lg:py-32">
+      <PersonaStudioDrawer open={personaDrawerOpen} onClose={() => setPersonaDrawerOpen(false)} />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -127,16 +121,28 @@ export function PortfolioSection() {
                 </p>
 
                 <div className="flex flex-wrap gap-3 md:gap-4">
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="bg-white border-[3px] border-black hover:bg-gray-50 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rounded-xl py-4 px-5 md:px-6 text-[14px] md:text-[15px] font-semibold h-auto btn-press transition-all duration-200"
-                  >
-                    <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                  {project.id === "persona-studio" ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setPersonaDrawerOpen(true)}
+                      className="bg-white border-[3px] border-black hover:bg-gray-50 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rounded-xl py-4 px-5 md:px-6 text-[14px] md:text-[15px] font-semibold h-auto btn-press transition-all duration-200"
+                    >
                       <ExternalLink className="w-4 h-4 mr-2" />
                       在线体验
-                    </a>
-                  </Button>
+                    </Button>
+                  ) : (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="bg-white border-[3px] border-black hover:bg-gray-50 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rounded-xl py-4 px-5 md:px-6 text-[14px] md:text-[15px] font-semibold h-auto btn-press transition-all duration-200"
+                    >
+                      <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        在线体验
+                      </a>
+                    </Button>
+                  )}
 
                   <Button
                     asChild
@@ -154,22 +160,29 @@ export function PortfolioSection() {
                 className={`relative overflow-hidden min-h-[280px] md:min-h-[420px] lg:min-h-[480px] ${index % 2 === 1 ? "md:order-1" : ""}`}
                 style={{ backgroundColor: project.bgColor }}
               >
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute top-10 left-10 w-20 h-20 bg-white rounded-full" />
-                  <div className="absolute bottom-20 right-20 w-32 h-32 bg-white rounded-full" />
-                  <div className="absolute top-1/2 left-1/2 w-16 h-16 bg-white rounded-full -translate-x-1/2 -translate-y-1/2" />
-                </div>
-
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-32 h-32 md:w-40 md:h-40 bg-white/20 backdrop-blur-sm border-3 border-white/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                      <project.icon className="w-16 h-16 md:w-20 md:h-20 text-white" />
+                {"image" in project && project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.titleZh}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 opacity-10">
+                      <div className="absolute top-10 left-10 w-20 h-20 bg-white rounded-full" />
+                      <div className="absolute bottom-20 right-20 w-32 h-32 bg-white rounded-full" />
+                      <div className="absolute top-1/2 left-1/2 w-16 h-16 bg-white rounded-full -translate-x-1/2 -translate-y-1/2" />
                     </div>
-                    <p className="text-white/80 text-[12px] md:text-[14px] font-medium">
-                      ⚠️ 待替换为 {project.titleZh} 截图
-                    </p>
-                  </div>
-                </div>
+
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="w-32 h-32 md:w-40 md:h-40 bg-white/20 backdrop-blur-sm border-3 border-white/50 rounded-2xl flex items-center justify-center mx-auto">
+                          <project.icon className="w-16 h-16 md:w-20 md:h-20 text-white" />
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
